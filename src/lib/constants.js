@@ -11,6 +11,9 @@ export const EVENT = {
   place: 'Restaurante Família Zanatta',
 }
 
+// Localização do restaurante (link do Google fornecido pelo cliente)
+export const MAP_URL = 'https://share.google/lLro8AERW1YJLIWb7'
+
 // Link fornecido pelo cliente, usado exatamente como enviado.
 export const WHATSAPP_URL =
   'https://wa.me/5551998842648?text=Ol%C3%A1%2C%20Carla!%20Gostaria%20de%20confirmar%20minha%20presen%C3%A7a%20na%20formatura%20do%20Davi%20Zanatta%2C%20dia%2021%20de%20dezembro%20%20'

@@ -1,4 +1,4 @@
-import { EVENT } from '../lib/constants'
+import { EVENT, MAP_URL } from '../lib/constants'
 import { Reveal } from './Reveal'
 import { CalendarIcon, ClockIcon, Divider, PinIcon, Sparkle } from './Ornaments'
 
@@ -41,6 +41,12 @@ export default function Details() {
 
           <Item icon={<PinIcon delay={0.5} />} label="Local" delay={0.4}>
             <p className="detail__value detail__value--place">{EVENT.place}</p>
+            <a className="route" href={MAP_URL} target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                <path d="M3 11l18-8-8 18-2.2-7.8z" />
+              </svg>
+              Como chegar
+            </a>
           </Item>
         </div>
       </Reveal>

@@ -837,6 +837,34 @@ a {
   font-size: clamp(1.65rem, 6.2vw, 2.1rem);
   max-width: 11em;
 }
+.route {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(180deg, #fffdf8, #f6ecd4);
+  color: var(--royal-dark);
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 0.86rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 8px 18px -10px rgba(184, 143, 62, 0.7);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s, background 0.3s, color 0.3s;
+}
+.route:hover {
+  transform: translateY(-2px);
+  color: #fff;
+  background: linear-gradient(180deg, var(--royal-light), var(--royal-dark));
+  box-shadow: 0 12px 24px -10px rgba(20, 36, 138, 0.6);
+}
+.route:active {
+  transform: scale(0.96);
+}
 @media (min-width: 780px) {
   .detail--date .detail__day {
     font-size: 5.4rem;
