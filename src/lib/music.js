@@ -37,6 +37,9 @@ const MELODY = [
   [[84, 3]],
 ]
 
+// volume geral (as notas são sintetizadas em nível baixo; o limitador protege contra estouro)
+const MASTER_GAIN = 8
+
 const BAR = BEAT * 3
 const LOOP = BAR * PROGRESSION.length
 
@@ -68,11 +71,18 @@ export function createMusic() {
     ctx = new AC()
     master = ctx.createGain()
     master.gain.value = 0
+    // compressor suave + limitador, para o volume ficar firme sem estourar
     const comp = ctx.createDynamicsCompressor()
-    comp.threshold.value = -20
-    comp.ratio.value = 3
+    comp.threshold.value = -24
+    comp.ratio.value = 4
+    const limiter = ctx.createDynamicsCompressor()
+    limiter.threshold.value = -4
+    limiter.knee.value = 0
+    limiter.ratio.value = 20
+    limiter.attack.value = 0.002
     master.connect(comp)
-    comp.connect(ctx.destination)
+    comp.connect(limiter)
+    limiter.connect(ctx.destination)
 
     bus = ctx.createGain()
     const dry = ctx.createGain()
@@ -136,7 +146,7 @@ export function createMusic() {
       const ch = CH[name]
       const t0 = start + bar * BAR
       // baixo suave no tempo 1
-      bell(midi(ch.bass), t0, 1.8, 0.085)
+      bell(midi(ch.bass + 12), t0, 1.8, 0.1)
       // acompanhamento delicado nos tempos 2 e 3
       for (const beat of [1, 2]) {
         ch.tones.forEach((n, i) => bell(midi(n), t0 + beat * BEAT + i * 0.012, 1.1, 0.04))
@@ -173,7 +183,7 @@ export function createMusic() {
     const now = ctx.currentTime
     master.gain.cancelScheduledValues(now)
     master.gain.setValueAtTime(master.gain.value, now)
-    master.gain.linearRampToValueAtTime(0.9, now + 1.6)
+    master.gain.linearRampToValueAtTime(MASTER_GAIN, now + 1.6)
     return true
   }
 
